@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Baixador Universal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Baixador Universal</h1>
+        <form id="formDownload" method="post" action="/baixar">
+            <label>Link do vídeo:</label>
+            <input type="text" name="url" placeholder="Cole o link aqui..." required>
+
+            <label>Nome do arquivo:</label>
+            <input type="text" name="nome" placeholder="Ex: meu_video">
+
+            <label>
+                <input type="checkbox" name="somente_audio" id="somente_audio">
+                Baixar apenas o áudio (MP3)
+            </label>
+
+            <button type="submit">Baixar</button>
+        </form>
+        <p id="status"></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('formDownload');
+        const status = document.getElementById('status');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            status.textContent = "⏳ Baixando... aguarde...";
+            const formData = new FormData(form);
+
+            const resp = await fetch('/baixar', { method: 'POST', body: formData });
+            if (resp.ok) {
+                const blob = await resp.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = formData.get('nome') + (formData.get('somente_audio') ? '.mp3' : '.mp4');
+                a.click();
+                status.textContent = "✅ Download concluído!";
+            } else {
+                const erro = await resp.json();
+                status.textContent = "❌ Erro: " + erro.erro;
+            }
+        });
+    </script>
+</body>
+</html>
