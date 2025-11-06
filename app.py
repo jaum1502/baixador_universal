@@ -21,12 +21,14 @@ def baixar():
     ext = "mp3" if somente_audio else "mp4"
     caminho = os.path.join(DOWNLOAD_DIR, f"{nome}.{ext}")
 
-    opcoes = {
-        "outtmpl": caminho,
-        "noplaylist": True,
-        "format": "bestvideo+bestaudio/best",
-        "merge_output_format": "mp4"
-    }
+   opcoes = {
+    "outtmpl": caminho,
+    "noplaylist": True,
+    "format": "bestvideo+bestaudio/best",
+    "merge_output_format": "mp4",
+    "cookiefile": "cookies.txt"
+}
+
 
     if somente_audio:
         opcoes.update({
@@ -48,3 +50,5 @@ def baixar():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+    
